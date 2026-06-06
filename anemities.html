@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Haven | Premium Amenities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Amenities Page Specific Styles */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.0), rgba(255, 255, 255, 0.2)), url('https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            background-attachment: fixed;
+        }
+
+        .amenities-hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .amenities-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .amenities-hero p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .amenities-intro {
+            padding: 80px 0;
+            background-color: var(--secondary);
+            text-align: center;
+        }
+
+        .amenities-intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-light);
+        }
+
+        .amenities-grid-detailed {
+            padding: 100px 0;
+            background-color: var(--primary);
+        }
+
+        .amenity-card-detailed {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 80px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .amenity-card-detailed:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .amenity-card-detailed:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .amenity-image {
+            flex: 1;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .amenity-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .amenity-card-detailed:hover .amenity-image img {
+            transform: scale(1.05);
+        }
+
+        .amenity-content {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .amenity-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text);
+            position: relative;
+            display: inline-block;
+        }
+
+        .amenity-content h3:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .amenity-content p {
+            margin-bottom: 25px;
+            line-height: 1.7;
+            color: var(--text-light);
+        }
+
+        .amenity-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .amenity-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .amenity-features li i {
+            color: var(--accent);
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .amenity-icon-large {
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .amenities-cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(193, 154, 107, 0.9) 0%, rgba(176, 138, 92, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1583416750474-0c4b9c0b8d7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            text-align: center;
+            color: white;
+        }
+
+        .amenities-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .amenities-cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .cta-btn-white {
+            display: inline-block;
+            background-color: white;
+            color: var(--accent);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn-white:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .amenity-card-detailed,
+            .amenity-card-detailed:nth-child(even) {
+                flex-direction: column;
+            }
+            
+            .amenity-image {
+                width: 100%;
+                height: 300px;
+            }
+            
+            .amenities-hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .amenities-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .amenity-content {
+                padding: 25px;
+            }
+            
+            .amenity-content h3 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-spa"></i>
+                    Aura Haven
+                </a>
+                <nav>
+                    <button class="mobile-menu-btn">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                    <ul>
+                        <li><a href="/index.html">Home</a></li>
+                        <li><a href="/rooms.html">Rooms</a></li>
+                        <li><a href="/anemities.html">Amenities</a></li>
+                        <li><a href="/events.html">Events</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                        <li><a href="#" class="book-btn">Book Now</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+        <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Amenities</h1>
+            <p>Experience unparalleled luxury with our thoughtfully curated amenities designed for your comfort, wellness, and peace of mind.</p>
+            <a href="#amenities" class="cta-btn">Discover Our Amenities</a>
+        </div>
+        <div class="floating-elements">
+            <div class="floating-element element-1"></div>
+            <div class="floating-element element-2"></div>
+            <div class="floating-element element-3"></div>
+            <div class="floating-element element-4"></div>
+            <div class="floating-element element-5"></div>
+        </div>
+    </section>
+
+    <!-- Amenities Intro -->
+    <section class="amenities-intro">
+        <div class="container">
+            <div class="section-title">
+                <h2>Designed for Your Well-being</h2>
+                <p>Every detail thoughtfully considered</p>
+            </div>
+            <p>At Aura Haven, we believe that true luxury lies in the details. Our comprehensive range of premium amenities has been carefully selected to enhance your stay, providing everything you need for relaxation, productivity, and rejuvenation. From our state-of-the-art fitness facilities to our tranquil spa sanctuary, each amenity is designed with your comfort and well-being in mind.</p>
+        </div>
+    </section>
+
+    <!-- Detailed Amenities Grid -->
+    <section class="amenities-grid-detailed" id="amenities">
+        <div class="container">
+            <!-- Parking Space -->
+            <div class="amenity-card-detailed">
+                <div class="amenity-content">
+                    <div class="amenity-icon-large">
+                        <i class="fas fa-parking"></i>
+                    </div>
+                    <h3>Secure Parking</h3>
+                    <p>Enjoy peace of mind with our complimentary underground parking facility, featuring 24/7 surveillance and valet services. Our secure parking ensures your vehicle is protected throughout your stay.</p>
+                    <ul class="amenity-features">
+                        <li><i class="fas fa-check"></i> Complimentary valet service</li>
+                        <li><i class="fas fa-check"></i> 24/7 security monitoring</li>
+                        <li><i class="fas fa-check"></i> Electric vehicle charging stations</li>
+                        <li><i class="fas fa-check"></i> Covered and uncovered options</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Swimming Pool -->
+            <div class="amenity-card-detailed">
+                <div class="amenity-image">
+                    <img src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Infinity Pool">
+                </div>
+                <div class="amenity-content">
+                    <div class="amenity-icon-large">
+                        <i class="fas fa-swimming-pool"></i>
+                    </div>
+                    <h3>Infinity Pool</h3>
+                    <p>Immerse yourself in our stunning temperature-controlled infinity pool that appears to merge with the horizon. Open year-round with both indoor and outdoor sections for your swimming pleasure.</p>
+                    <ul class="amenity-features">
+                        <li><i class="fas fa-check"></i> Heated for year-round use</li>
+                        <li><i class="fas fa-check"></i> Panoramic mountain views</li>
+                        <li><i class="fas fa-check"></i> Poolside service</li>
+                        <li><i class="fas fa-check"></i> Separate children's area</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Gym or Fitness Center -->
+            <div class="amenity-card-detailed">
+                <div class="amenity-image">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Fitness Center">
+                </div>
+                <div class="amenity-content">
+                    <div class="amenity-icon-large">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Fitness Center</h3>
+                    <p>Maintain your wellness routine in our state-of-the-art fitness facility, equipped with the latest cardio and strength training equipment. Our certified trainers are available for personalized sessions.</p>
+                    <ul class="amenity-features">
+                        <li><i class="fas fa-check"></i> Latest Technogym equipment</li>
+                        <li><i class="fas fa-check"></i> Personal training sessions</li>
+                        <li><i class="fas fa-check"></i> Yoga and Pilates studio</li>
+                        <li><i class="fas fa-check"></i> 24/7 access for guests</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Security Systems -->
+            <div class="amenity-card-detailed">
+                <div class="amenity-content">
+                    <div class="amenity-icon-large">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Advanced Security</h3>
+                    <p>Your safety is our priority. Our comprehensive security system includes keycard access, 24/7 surveillance, and professional security personnel to ensure your complete peace of mind throughout your stay.</p>
+                    <ul class="amenity-features">
+                        <li><i class="fas fa-check"></i> Electronic keycard access</li>
+                        <li><i class="fas fa-check"></i> 24/7 security personnel</li>
+                        <li><i class="fas fa-check"></i> In-room safes</li>
+                        <li><i class="fas fa-check"></i> Comprehensive CCTV coverage</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Air Conditioning or Heating -->
+            <div class="amenity-card-detailed">
+                <div class="amenity-content">
+                    <div class="amenity-icon-large">
+                        <i class="fas fa-temperature-low"></i>
+                    </div>
+                    <h3>Climate Control</h3>
+                    <p>Experience perfect comfort year-round with our individually controlled heating and air conditioning systems in every room. Our advanced systems maintain optimal temperature and humidity levels.</p>
+                    <ul class="amenity-features">
+                        <li><i class="fas fa-check"></i> Individual room controls</li>
+                        <li><i class="fas fa-check"></i> Energy-efficient systems</li>
+                        <li><i class="fas fa-check"></i> Silent operation technology</li>
+                        <li><i class="fas fa-check"></i> Air purification systems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Wi-Fi -->
+            <div class="amenity-card-detailed">
+                <div class="amenity-content">
+                    <div class="amenity-icon-large">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>High-Speed Wi-Fi</h3>
+                    <p>Stay connected with our complimentary ultra-high-speed fiber optic internet available throughout the property. Whether for business or leisure, our reliable connection ensures seamless connectivity.</p>
+                    <ul class="amenity-features">
+                        <li><i class="fas fa-check"></i> Fiber optic connectivity</li>
+                        <li><i class="fas fa-check"></i> Property-wide coverage</li>
+                        <li><i class="fas fa-check"></i> Multiple device support</li>
+                        <li><i class="fas fa-check"></i> Business center access</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Room Service -->
+            <div class="amenity-card-detailed">
+                <div class="amenity-image">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="24/7 Room Service">
+                </div>
+                <div class="amenity-content">
+                    <div class="amenity-icon-large">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3>24/7 Room Service</h3>
+                    <p>Indulge in gourmet dining in the privacy of your room with our round-the-clock room service. Our culinary team prepares exquisite dishes using locally-sourced, seasonal ingredients.</p>
+                    <ul class="amenity-features">
+                        <li><i class="fas fa-check"></i> 24-hour availability</li>
+                        <li><i class="fas fa-check"></i> Farm-to-table cuisine</li>
+                        <li><i class="fas fa-check"></i> Special dietary accommodations</li>
+                        <li><i class="fas fa-check"></i> Private dining setup available</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Spa and Sauna -->
+            <div class="amenity-card-detailed">
+                <div class="amenity-image">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Spa and Sauna">
+                </div>
+                <div class="amenity-content">
+                    <div class="amenity-icon-large">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Spa & Wellness Sanctuary</h3>
+                    <p>Rejuvenate your mind, body, and spirit in our tranquil spa sanctuary. Experience holistic treatments, traditional saunas, steam rooms, and therapeutic pools in a serene environment.</p>
+                    <ul class="amenity-features">
+                        <li><i class="fas fa-check"></i> Holistic treatment therapies</li>
+                        <li><i class="fas fa-check"></i> Finnish sauna and steam room</li>
+                        <li><i class="fas fa-check"></i> Hydrotherapy pools</li>
+                        <li><i class="fas fa-check"></i> Private treatment suites</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities CTA -->
+    <section class="amenities-cta">
+        <div class="container">
+            <h2>Experience Our Premium Amenities</h2>
+            <p>Book your stay at Aura Haven and immerse yourself in luxury, comfort, and unparalleled service. Our amenities are designed to enhance every moment of your visit.</p>
+            <a href="#" class="cta-btn-white">Book Your Stay</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Aura Haven</h3>
+                    <p>A peaceful retreat where modern style blends with nature. Discover a new level of luxury.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">                
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="/rooms.html">Rooms</a></li>
+                        <li><a href="/anemities.html">Amenities</a></li>
+                        <li><a href="/events.html">Events</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>123 Serenity Way</li>
+                        <li>Mountain View, South Africa</li>
+                        <li>+27 79 123 4567</li>
+                        <li>reservations@aurahaven.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive updates on special offers and exclusive experiences.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Aura Haven. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect - SINGLE VERSION
+window.addEventListener('scroll', function () {
+    const header = document.querySelector('header');
+    const hero = document.querySelector('.hero');
+    
+    if (!header || !hero) return;
+    
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    const scrollY = window.scrollY;
+    
+    if (heroBottom > 60) {
+        // Still in hero section
+        header.classList.add('on-hero');
+        header.classList.remove('scrolled');
+    } else {
+        // Scrolled past hero section
+        header.classList.remove('on-hero');
+        header.classList.add('scrolled');
+    }
+});
+
+        // Initial state
+        window.dispatchEvent(new Event('scroll'));
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+
+        if (mobileMenuBtn && navMenu) {
+            mobileMenuBtn.addEventListener('click', function () {
+                navMenu.classList.toggle('active');
+                mobileMenuBtn.classList.toggle('open');
+            });
+            
+            // Close menu and animate button back when clicking a nav link (mobile)
+            document.querySelectorAll('nav ul li a').forEach(link => {
+                link.addEventListener('click', function () {
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        mobileMenuBtn.classList.remove('open');
+                    }
+                });
+            });
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

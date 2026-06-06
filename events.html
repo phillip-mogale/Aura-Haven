@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Haven | Premium Events</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Events Page Specific Styles */
+        .events-hero {
+            height: 100vh;
+            min-height: 500px;
+            background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .events-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 30, 40, 0.55);
+            z-index: 1;
+        }
+
+        .events-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            text-align: center;
+            margin: 0 auto;
+            color: #fff;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .events-hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            font-weight: 700;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        }
+
+        .events-hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #f1f1f1;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .events-intro {
+            padding: 100px 0;
+            background-color: var(--secondary);
+            text-align: center;
+        }
+
+        .events-intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-light);
+        }
+
+        .events-categories {
+            padding: 100px 0;
+            background-color: var(--primary);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        /* Updated Event Cards - Similar to Rooms Cards */
+        .event-category-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .event-category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .event-category-image {
+            height: 280px; /* Increased height for larger images */
+            overflow: hidden;
+            position: relative;
+        }
+
+        .event-category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .event-category-card:hover .event-category-image img {
+            transform: scale(1.1);
+        }
+
+        .event-category-content {
+            padding: 30px;
+        }
+
+        .event-category-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            position: relative;
+            display: inline-block;
+        }
+
+        .event-category-content h3:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .event-category-content p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+
+        .event-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .event-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .event-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .event-features li i {
+            color: var(--accent);
+            margin-right: 8px;
+            font-size: 0.8rem;
+        }
+
+        .events-cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(193, 154, 107, 0.9) 0%, rgba(176, 138, 92, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            text-align: center;
+            color: white;
+        }
+
+        .events-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .events-cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .cta-btn-white {
+            display: inline-block;
+            background-color: white;
+            color: var(--accent);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn-white:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .event-planning-process {
+            padding: 100px 0;
+            background-color: var(--secondary);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .process-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .process-step p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Responsive Design for Events Page */
+        @media (max-width: 992px) {
+            .events-hero-content h1 {
+                font-size: 3.5rem;
+            }
+            
+            .events-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+            
+            .process-steps {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .events-hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .events-hero-content p {
+                font-size: 1rem;
+            }
+            
+            .event-category-image {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .events-hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .events-cta h2 {
+                font-size: 2rem;
+            }
+            
+            .event-category-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-spa"></i>
+                    Aura Haven
+                </a>
+                <nav>
+                    <button class="mobile-menu-btn">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="rooms.html">Rooms</a></li>
+                        <li><a href="amenities.html">Amenities</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#" class="book-btn">Book Now</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Events Hero Section -->
+    <section class="events-hero">
+        <div class="events-hero-content">
+            <h1>Premium Events</h1>
+            <p>Transform your special occasions into unforgettable experiences at Aura Haven, where luxury meets perfection in every detail.</p>
+            <a href="#events" class="cta-btn">Explore Our Events</a>
+        </div>
+        <div class="floating-elements">
+            <div class="floating-element element-1"></div>
+            <div class="floating-element element-2"></div>
+            <div class="floating-element element-3"></div>
+            <div class="floating-element element-4"></div>
+            <div class="floating-element element-5"></div>
+        </div>
+    </section>
+
+    <!-- Events Intro -->
+    <section class="events-intro" id="events">
+        <div class="container">
+            <div class="section-title">
+                <h2>Unforgettable Events in a Serene Setting</h2>
+                <p>Where moments become memories</p>
+            </div>
+            <p>At Aura Haven, we specialize in creating exceptional events that reflect your unique vision. Our dedicated events team, stunning venues, and premium amenities combine to deliver experiences that exceed expectations. From intimate gatherings to grand celebrations, we provide the perfect backdrop for your most important moments.</p>
+        </div>
+    </section>
+
+    <!-- Events Categories -->
+    <section class="events-categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Event Specialties</h2>
+                <p>Tailored experiences for every occasion</p>
+            </div>
+            <div class="events-grid">
+                <!-- Conferences -->
+                <div class="event-category-card">
+                    <div class="event-category-image">
+                        <img src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="Conferences">
+                    </div>
+                    <div class="event-category-content">
+                        <div class="event-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Conferences</h3>
+                        <p>Host productive and inspiring conferences with state-of-the-art facilities and professional support services.</p>
+                        <ul class="event-features">
+                            <li><i class="fas fa-check"></i> Advanced audio-visual equipment</li>
+                            <li><i class="fas fa-check"></i> Flexible seating arrangements</li>
+                            <li><i class="fas fa-check"></i> High-speed connectivity</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Weddings & Celebrations -->
+                <div class="event-category-card">
+                    <div class="event-category-image">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Weddings">
+                    </div>
+                    <div class="event-category-content">
+                        <div class="event-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Weddings & Celebrations</h3>
+                        <p>Create magical moments with our exquisite wedding and celebration packages in breathtaking settings.</p>
+                        <ul class="event-features">
+                            <li><i class="fas fa-check"></i> Customizable packages</li>
+                            <li><i class="fas fa-check"></i> Dedicated wedding planner</li>
+                            <li><i class="fas fa-check"></i> Stunning ceremony locations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Fashion Shows -->
+                <div class="event-category-card">
+                    <div class="event-category-image">
+                        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Fashion Shows">
+                    </div>
+                    <div class="event-category-content">
+                        <div class="event-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h3>Fashion Shows</h3>
+                        <p>Showcase your collections with runway productions that highlight creativity and sophistication.</p>
+                        <ul class="event-features">
+                            <li><i class="fas fa-check"></i> Professional lighting systems</li>
+                            <li><i class="fas fa-check"></i> Backstage preparation areas</li>
+                            <li><i class="fas fa-check"></i> VIP viewing sections</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Gala Events -->
+                <div class="event-category-card">
+                    <div class="event-category-image">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Gala Events">
+                    </div>
+                    <div class="event-category-content">
+                        <div class="event-icon">
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                        <h3>Gala Events</h3>
+                        <p>Host elegant galas with fine dining, entertainment, and sophisticated ambiance.</p>
+                        <ul class="event-features">
+                            <li><i class="fas fa-check"></i> Gourmet catering options</li>
+                            <li><i class="fas fa-check"></i> Dance floors and staging</li>
+                            <li><i class="fas fa-check"></i> Red carpet treatment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Team Building -->
+                <div class="event-category-card">
+                    <div class="event-category-image">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Team Building">
+                    </div>
+                    <div class="event-category-content">
+                        <div class="event-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>Team Building Events</h3>
+                        <p>Foster collaboration and morale with engaging team-building activities in inspiring surroundings.</p>
+                        <ul class="event-features">
+                            <li><i class="fas fa-check"></i> Custom activity planning</li>
+                            <li><i class="fas fa-check"></i> Indoor and outdoor options</li>
+                            <li><i class="fas fa-check"></i> Professional facilitators</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Seminars & Workshops -->
+                <div class="event-category-card">
+                    <div class="event-category-image">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Seminars">
+                    </div>
+                    <div class="event-category-content">
+                        <div class="event-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Seminars & Workshops</h3>
+                        <p>Conduct informative and interactive learning sessions with optimal facilities for engagement.</p>
+                        <ul class="event-features">
+                            <li><i class="fas fa-check"></i> Interactive technology</li>
+                            <li><i class="fas fa-check"></i> Breakout session spaces</li>
+                            <li><i class="fas fa-check"></i> Materials and equipment support</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Business Meetings -->
+                <div class="event-category-card">
+                    <div class="event-category-image">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80" alt="Business Meetings">
+                    </div>
+                    <div class="event-category-content">
+                        <div class="event-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>Business Meetings</h3>
+                        <p>Conduct productive meetings in professional environments designed for focus and collaboration.</p>
+                        <ul class="event-features">
+                            <li><i class="fas fa-check"></i> Executive boardrooms</li>
+                            <li><i class="fas fa-check"></i> Video conferencing facilities</li>
+                            <li><i class="fas fa-check"></i> Administrative support</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Outside Catering -->
+                <div class="event-category-card">
+                    <div class="event-category-image">
+                        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Outside Catering">
+                    </div>
+                    <div class="event-category-content">
+                        <div class="event-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Outside Catering</h3>
+                        <p>Extend the Aura Haven experience to your preferred location with our premium catering services.</p>
+                        <ul class="event-features">
+                            <li><i class="fas fa-check"></i> Custom menu creation</li>
+                            <li><i class="fas fa-check"></i> Professional serving staff</li>
+                            <li><i class="fas fa-check"></i> Equipment and setup</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Planning Process -->
+    <section class="event-planning-process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Event Planning Process</h2>
+                <p>Seamless execution from vision to reality</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Consultation</h3>
+                    <p>We begin with understanding your vision, requirements, and expectations for your special event.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Planning</h3>
+                    <p>Our expert team creates a detailed plan covering every aspect of your event with precision.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Customization</h3>
+                    <p>We tailor every detail to reflect your unique style and preferences for a personalized experience.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Execution</h3>
+                    <p>On the day of your event, our professional team ensures flawless implementation of all plans.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guest Experiences -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Guest Experiences</h2>
+                <p>What our event organizers say about their experiences</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial active">
+                    <p class="testimonial-text">"Aura Haven transformed our annual conference into an unforgettable experience. The attention to detail, professional staff, and state-of-the-art facilities exceeded all our expectations. Every aspect was flawlessly executed."</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="David Chen">
+                        </div>
+                        <div class="author-info">
+                            <h4>David Chen</h4>
+                            <p>Tech Conference Organizer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Our wedding at Aura Haven was absolutely magical. The events team anticipated our every need and created a celebration that was both elegant and deeply personal. The venue provided the perfect backdrop for our special day."</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sophia Williams">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sophia Williams</h4>
+                            <p>Bride</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"The product launch we hosted at Aura Haven generated incredible buzz. The venue's sophistication combined with their technical capabilities made for a flawless event. Our clients were thoroughly impressed."</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Maria Rodriguez">
+                        </div>
+                        <div class="author-info">
+                            <h4>Maria Rodriguez</h4>
+                            <p>Marketing Director</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Our team building retreat at Aura Haven was transformative. The combination of luxurious accommodations, exceptional cuisine, and well-planned activities created the perfect environment for connection and collaboration."</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="James Wilson">
+                        </div>
+                        <div class="author-info">
+                            <h4>James Wilson</h4>
+                            <p>HR Director</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <div class="slider-dot active" data-slide="0"></div>
+                    <div class="slider-dot" data-slide="1"></div>
+                    <div class="slider-dot" data-slide="2"></div>
+                    <div class="slider-dot" data-slide="3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events CTA -->
+    <section class="events-cta">
+        <div class="container">
+            <h2>Ready to Create Your Perfect Event?</h2>
+            <p>Contact our events specialists today to begin planning your unforgettable occasion at Aura Haven.</p>
+            <a href="contact.html" class="cta-btn-white">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Aura Haven</h3>
+                    <p>A peaceful retreat where modern style blends with nature. Discover a new level of luxury.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">                
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="/rooms.html">Rooms</a></li>
+                        <li><a href="/anemities.html">Amenities</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>123 Serenity Way</li>
+                        <li>Mountain View, South Africa</li>
+                        <li>+27 79 123 4567</li>
+                        <li>reservations@aurahaven.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive updates on special offers and exclusive experiences.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Aura Haven. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('header');
+            const hero = document.querySelector('.events-hero');
+            
+            if (!header || !hero) return;
+            
+            const heroBottom = hero.getBoundingClientRect().bottom;
+            const scrollY = window.scrollY;
+            
+            if (heroBottom > 60) {
+                // Still in hero section
+                header.classList.add('on-hero');
+                header.classList.remove('scrolled');
+            } else {
+                // Scrolled past hero section
+                header.classList.remove('on-hero');
+                header.classList.add('scrolled');
+            }
+        });
+
+        // Initial state
+        window.dispatchEvent(new Event('scroll'));
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+
+        if (mobileMenuBtn && navMenu) {
+            mobileMenuBtn.addEventListener('click', function () {
+                navMenu.classList.toggle('active');
+                mobileMenuBtn.classList.toggle('open');
+            });
+            
+            // Close menu and animate button back when clicking a nav link (mobile)
+            document.querySelectorAll('nav ul li a').forEach(link => {
+                link.addEventListener('click', function () {
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        mobileMenuBtn.classList.remove('open');
+                    }
+                });
+            });
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Testimonial slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            testimonials.forEach(testimonial => testimonial.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            currentSlide = (n + testimonials.length) % testimonials.length;
+
+            testimonials[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+
+        // Auto-advance testimonials
+        setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 10000);
+    </script>
+</body>
+
+</html>
